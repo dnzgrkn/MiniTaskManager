@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Warm dark palette — inverted editorial warmth */
+  --color-cream-50: #14110D;
+  --color-cream-100: #1E1A14;
+  --color-cream-200: #2A2520;
+  --color-forest-700: #5BB389;
+  --color-forest-800: #6FC79A;
+  --color-forest-900: #8AD4AE;
+  --color-terra-500: #E08A6E;
+  --color-terra-600: #F0A188;
+  --color-ink-900: #F2EDDF;
+  --color-ink-700: #C9C3B4;
+  --color-ink-500: #908A7D;
+  --color-ink-300: #5A5448;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--color-cream-50);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Slide-in animation for new tasks */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-enter {
+  animation: slide-in 0.28s ease-out;
+}
+
+/* Subtle focus rings */
+input:focus, textarea:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--color-forest-700);
+  outline-offset: 2px;
+}
